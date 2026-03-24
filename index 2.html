@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FinBase | Business Consultancy & Begeleiding Ondernemers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d1b2a;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #f5f0e8;
+      --white: #ffffff;
+      --gray: #6b7280;
+      --light-bg: #faf8f4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--light-bg);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(13, 27, 42, 0.96);
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      font-weight: 500 !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 5% 4rem;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      right: -10%;
+      top: -10%;
+      width: 60%;
+      height: 120%;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.4);
+      padding: 0.4rem 1rem;
+      margin-bottom: 1.8rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.6rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.8;
+      max-width: 480px;
+      margin-bottom: 2.4rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.85rem 2rem;
+      font-weight: 500;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.2s;
+      letter-spacing: 0.04em;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      font-weight: 400;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 4px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 380px;
+    }
+    .hero-card-title {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1.1rem;
+      margin-bottom: 1.6rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .hero-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+    }
+    .hero-stat:last-child { border-bottom: none; }
+    .hero-stat-val {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 5%; }
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    .section-sub {
+      color: var(--gray);
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 560px;
+    }
+
+    /* ── DIENSTEN ── */
+    #diensten { background: var(--white); }
+    .diensten-header { text-align: center; margin-bottom: 3.5rem; }
+    .diensten-header .section-sub { margin: 0 auto; }
+    .diensten-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .dienst-card {
+      border: 1px solid #e5e0d5;
+      border-radius: 3px;
+      padding: 2.2rem;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .dienst-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--gold);
+      transition: height 0.35s ease;
+    }
+    .dienst-card:hover::before { height: 100%; }
+    .dienst-card:hover {
+      border-color: rgba(201,168,76,0.4);
+      box-shadow: 0 8px 32px rgba(13,27,42,0.08);
+      transform: translateY(-4px);
+    }
+    .dienst-icon {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+    }
+    .dienst-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin-bottom: 0.8rem;
+    }
+    .dienst-desc {
+      color: var(--gray);
+      font-size: 0.92rem;
+      line-height: 1.75;
+    }
+    .dienst-list {
+      margin-top: 1rem;
+      list-style: none;
+    }
+    .dienst-list li {
+      font-size: 0.88rem;
+      color: var(--gray);
+      padding: 0.3rem 0;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .dienst-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    /* ── VOOR WIE ── */
+    #voor-wie { background: var(--light-bg); }
+    .voor-wie-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .target-cards { display: flex; flex-direction: column; gap: 1rem; }
+    .target-card {
+      background: var(--white);
+      border: 1px solid #e5e0d5;
+      border-radius: 3px;
+      padding: 1.5rem 1.8rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      transition: box-shadow 0.2s;
+    }
+    .target-card:hover { box-shadow: 0 4px 20px rgba(13,27,42,0.07); }
+    .target-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .target-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 0.3rem;
+    }
+    .target-card p {
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.65;
+    }
+
+    /* ── AANPAK ── */
+    #aanpak { background: var(--navy); }
+    #aanpak .section-title { color: var(--white); }
+    #aanpak .section-sub { color: rgba(255,255,255,0.6); }
+    .aanpak-header { text-align: center; margin-bottom: 4rem; }
+    .aanpak-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0;
+      position: relative;
+    }
+    .aanpak-steps::before {
+      content: '';
+      position: absolute;
+      top: 2.2rem;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: rgba(201,168,76,0.25);
+    }
+    .step {
+      text-align: center;
+      padding: 0 1.5rem;
+      position: relative;
+    }
+    .step-num {
+      width: 4rem; height: 4rem;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin: 0 auto 1.5rem;
+      background: var(--navy);
+      position: relative;
+      z-index: 1;
+    }
+    .step h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+    }
+    .step p {
+      font-size: 0.87rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+    }
+
+    /* ── OVER MIJ ── */
+    #over-mij { background: var(--white); }
+    .over-mij-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .over-visual {
+      background: var(--cream);
+      border: 1px solid #e5e0d5;
+      border-radius: 3px;
+      padding: 3rem 2.5rem;
+      text-align: center;
+    }
+    .over-avatar {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 1.5rem;
+    }
+    .over-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 0.3rem;
+    }
+    .over-role {
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .over-divider {
+      width: 40px; height: 1px;
+      background: var(--gold);
+      margin: 1.5rem auto;
+    }
+    .over-detail {
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+    .over-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--navy);
+      margin-bottom: 1.2rem;
+      line-height: 1.3;
+    }
+    .over-text p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+    .values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+    .value-tag {
+      background: var(--cream);
+      border: 1px solid #e5e0d5;
+      padding: 0.4rem 1rem;
+      font-size: 0.82rem;
+      color: var(--navy);
+      border-radius: 2px;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--light-bg); }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    .contact-info p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.92rem;
+      color: var(--navy);
+    }
+    .contact-item-icon {
+      width: 2.4rem; height: 2.4rem;
+      background: var(--cream);
+      border: 1px solid #e5e0d5;
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-form {
+      background: var(--white);
+      border: 1px solid #e5e0d5;
+      border-radius: 3px;
+      padding: 2.5rem;
+    }
+    .form-group { margin-bottom: 1.3rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e5e0d5;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--navy);
+      background: var(--light-bg);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit {
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover { background: var(--gold); color: var(--navy); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.5);
+      padding: 2.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+    footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+
+    /* ── NOTICE BAR ── */
+    .notice-bar {
+      background: var(--cream);
+      border-bottom: 1px solid #e5e0d5;
+      text-align: center;
+      padding: 0.6rem 5%;
+      font-size: 0.8rem;
+      color: var(--gray);
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+    }
+    nav { top: 2.4rem; }
+    #hero { padding-top: 10rem; }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-sub { max-width: 100%; margin-left: auto; margin-right: auto; }
+      .hero-btns { justify-content: center; }
+      .hero-visual { display: none; }
+      .voor-wie-inner,
+      .over-mij-inner,
+      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .aanpak-steps::before { display: none; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 4rem 5%; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Notice Bar -->
+  <div class="notice-bar">
+    ⚠️ Geen gecertificeerd accountant — praktijkgerichte begeleiding op maat
+  </div>
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-logo">FinBase</div>
+    <ul class="nav-links">
+      <li><a href="#diensten">Diensten</a></li>
+      <li><a href="#voor-wie">Voor wie</a></li>
+      <li><a href="#aanpak">Aanpak</a></li>
+      <li><a href="#over-mij">Over mij</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-tag">FinBase</div>
+      <h1 class="hero-title">
+        Uw onderneming,<br>
+        <em>solide</em> gefundeerd
+      </h1>
+      <p class="hero-sub">
+        Of u nu een vennootschap wilt oprichten, starten als zelfstandige of nood heeft aan een ervaren consultant — ik begeleid u stap voor stap door het volledige proces.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Vrijblijvend gesprek</a>
+        <a href="#diensten" class="btn-outline">Bekijk diensten</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-title">Wat ik voor u doe</div>
+        <div class="hero-stat">
+          <span>Vennootschapsoprichting</span>
+          <span class="hero-stat-val">✓</span>
+        </div>
+        <div class="hero-stat">
+          <span>Eenmanszaak begeleiding</span>
+          <span class="hero-stat-val">✓</span>
+        </div>
+        <div class="hero-stat">
+          <span>Interim consultant</span>
+          <span class="hero-stat-val">✓</span>
+        </div>
+        <div class="hero-stat">
+          <span>Bedrijfs- & boekhoudkantoren</span>
+          <span class="hero-stat-val">✓</span>
+        </div>
+        <div class="hero-stat">
+          <span>Praktische begeleiding</span>
+          <span class="hero-stat-val">✓</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diensten -->
+  <section id="diensten">
+    <div class="diensten-header fade-in">
+      <div class="section-label">Wat ik aanbied</div>
+      <h2 class="section-title">Mijn diensten</h2>
+      <p class="section-sub">Van de eerste stap als zelfstandige tot ondersteuning bij complexe vragen in uw bedrijf — ik sta naast u.</p>
+    </div>
+    <div class="diensten-grid">
+      <div class="dienst-card fade-in">
+        <div class="dienst-icon">🏛️</div>
+        <h3 class="dienst-title">Oprichting vennootschap</h3>
+        <p class="dienst-desc">Begeleiding bij de volledige oprichting van uw vennootschap, van keuze van rechtsvorm tot inschrijving.</p>
+        <ul class="dienst-list">
+          <li>Keuze van de juiste rechtsvorm (BV, NV, VOF…)</li>
+          <li>Opstellen van de statuten</li>
+          <li>Financieel plan & oprichtingsakte</li>
+          <li>Inschrijving KBO & BTW</li>
+          <li>Praktische opstart</li>
+        </ul>
+      </div>
+      <div class="dienst-card fade-in">
+        <div class="dienst-icon">👤</div>
+        <h3 class="dienst-title">Starten als zelfstandige</h3>
+        <p class="dienst-desc">Alles wat u moet weten en doen om als zelfstandige van start te gaan, helder uitgelegd en correct afgehandeld.</p>
+        <ul class="dienst-list">
+          <li>Statuut & sociale zekerheid</li>
+          <li>Inschrijving als zelfstandige</li>
+          <li>BTW-verplichtingen</li>
+          <li>Verzekeringen & vergunningen</li>
+          <li>Eerste stappen administratie</li>
+        </ul>
+      </div>
+      <div class="dienst-card fade-in">
+        <div class="dienst-icon">🏢</div>
+        <h3 class="dienst-title">Interim & inhouse consultant</h3>
+        <p class="dienst-desc">Inzetbaar als consultant binnen uw bedrijf of boekhoudkantoor voor specifieke projecten of tijdelijke versterking.</p>
+        <ul class="dienst-list">
+          <li>Tijdelijke versterking van teams</li>
+          <li>Procesoptimalisatie & analyse</li>
+          <li>Begeleiding bij veranderingen</li>
+          <li>Administratieve ondersteuning</li>
+          <li>Flexibel en op maat</li>
+        </ul>
+      </div>
+      <div class="dienst-card fade-in">
+        <div class="dienst-icon">📊</div>
+        <h3 class="dienst-title">Advies & begeleiding</h3>
+        <p class="dienst-desc">Praktisch en eerlijk advies bij zakelijke beslissingen, zonder jargon en altijd met oog voor uw specifieke situatie.</p>
+        <ul class="dienst-list">
+          <li>Businessplan & strategie</li>
+          <li>Financiële analyse & opvolging</li>
+          <li>Administratieve begeleiding</li>
+          <li>Samenwerking met uw boekhouder</li>
+          <li>Vraag & antwoord sessies</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Voor Wie -->
+  <section id="voor-wie">
+    <div class="voor-wie-inner">
+      <div class="fade-in">
+        <div class="section-label">Doelgroep</div>
+        <h2 class="section-title">Voor wie werk ik?</h2>
+        <p class="section-sub">Mijn begeleiding is gericht op iedereen die een onderneming wil starten of professionele ondersteuning zoekt.</p>
+      </div>
+      <div class="target-cards fade-in">
+        <div class="target-card">
+          <div class="target-icon">🚀</div>
+          <div>
+            <h4>Starters & ondernemers</h4>
+            <p>U wilt uw droom waarmaken en een eigen zaak starten, maar weet niet waar te beginnen. Ik neem u bij de hand.</p>
+          </div>
+        </div>
+        <div class="target-card">
+          <div class="target-icon">⚡</div>
+          <div>
+            <h4>Zelfstandigen in bijberoep</h4>
+            <p>U werkt in loondienst en wil naast uw job starten als zelfstandige. Ik help u dit correct en efficiënt te regelen.</p>
+          </div>
+        </div>
+        <div class="target-card">
+          <div class="target-icon">🏗️</div>
+          <div>
+            <h4>Bedrijven & kmo's</h4>
+            <p>Uw bedrijf heeft tijdelijk nood aan extra handen of expertise. Ik schakel snel in als consultant op locatie.</p>
+          </div>
+        </div>
+        <div class="target-card">
+          <div class="target-icon">📋</div>
+          <div>
+            <h4>Boekhoud- en accountantskantoren</h4>
+            <p>Drukke periodes of specifieke projecten? Ik spring bij als ervaren consultant in uw kantoor.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aanpak -->
+  <section id="aanpak">
+    <div class="aanpak-header fade-in">
+      <div class="section-label" style="color:var(--gold)">Hoe ik werk</div>
+      <h2 class="section-title" style="color:var(--white)">Mijn aanpak</h2>
+      <p class="section-sub" style="margin:0 auto">Geen ingewikkelde processen. Klare afspraken, concrete resultaten en persoonlijk contact van begin tot einde.</p>
+    </div>
+    <div class="aanpak-steps fade-in">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Kennismaking</h4>
+        <p>Een vrijblijvend gesprek om uw situatie en doelen te begrijpen.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Analyse</h4>
+        <p>Ik breng uw noden in kaart en bekijk welke aanpak het best bij u past.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Plan van aanpak</h4>
+        <p>Een duidelijk, realistisch plan met concrete stappen en timing.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Uitvoering</h4>
+        <p>Samen aan de slag — ik begeleid, u beslist en groeit.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <h4>Opvolging</h4>
+        <p>Nazorg en opvolging zodat alles blijft lopen zoals gepland.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Over Mij -->
+  <section id="over-mij">
+    <div class="over-mij-inner">
+      <div class="over-visual fade-in">
+        <div class="over-avatar">👔</div>
+        <div class="over-name">Uw consultant</div>
+        <div class="over-role">Business Consultant</div>
+        <div class="over-divider"></div>
+        <div class="over-detail">
+          Praktijkgericht. Eerlijk. Resultaatgericht.<br><br>
+          Geen gecertificeerd accountant, maar een ervaren begeleider met diepgaande kennis van ondernemersrecht, administratie en bedrijfsbeheer.
+        </div>
+      </div>
+      <div class="over-text fade-in">
+        <h3>Waarom kiezen voor mij?</h3>
+        <p>
+          Als consultant bied ik u iets wat u bij veel traditionele kantoren niet vindt: <strong>persoonlijke, directe begeleiding</strong> zonder poespas. Ik ben geen gecertificeerd accountant — en dat is ook niet wat ik vertegenwoordig. Wat ik wél bied, is diepgaande praktijkkennis over het oprichten en runnen van een onderneming in België.
+        </p>
+        <p>
+          Of u nu een BV wilt oprichten, als zelfstandige wil starten, of tijdelijke versterking zoekt voor uw team — ik pas mij aan aan uw tempo en uw situatie. Geen standaardformules, maar een aanpak op maat.
+        </p>
+        <p>
+          Ik werk nauw samen met uw boekhouder of notaris wanneer dat nodig is, zodat alles correct en volledig verloopt.
+        </p>
+        <div class="values">
+          <span class="value-tag">Praktijkgericht</span>
+          <span class="value-tag">Transparant</span>
+          <span class="value-tag">Flexibel</span>
+          <span class="value-tag">Persoonlijk contact</span>
+          <span class="value-tag">Op maat</span>
+          <span class="value-tag">Resultaatgericht</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-info fade-in">
+        <div class="section-label">Neem contact op</div>
+        <h3>Klaar om te starten?</h3>
+        <p>Heeft u vragen of wilt u weten hoe ik u kan helpen? Stuur een bericht of plan een vrijblijvend kennismakingsgesprek in.</p>
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <span>info@finbase.be</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <span>+32 (0)4XX XX XX XX</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <span>België — ook op locatie beschikbaar</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <span>Ma–Vr: 9u–18u</span>
+        </div>
+      </div>
+      <div class="contact-form fade-in">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Voornaam</label>
+            <input type="text" placeholder="Jan" />
+          </div>
+          <div class="form-group">
+            <label>Achternaam</label>
+            <input type="text" placeholder="Janssen" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>E-mailadres</label>
+          <input type="email" placeholder="jan@bedrijf.be" />
+        </div>
+        <div class="form-group">
+          <label>Telefoonnummer</label>
+          <input type="tel" placeholder="+32 4XX XX XX XX" />
+        </div>
+        <div class="form-group">
+          <label>Ik ben geïnteresseerd in</label>
+          <select>
+            <option value="">Kies een dienst...</option>
+            <option>Oprichting vennootschap</option>
+            <option>Starten als zelfstandige</option>
+            <option>Interim / inhouse consultant</option>
+            <option>Advies & begeleiding</option>
+            <option>Andere vraag</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Uw bericht</label>
+          <textarea placeholder="Vertel mij kort over uw situatie en vragen..."></textarea>
+        </div>
+        <button class="form-submit" onclick="alert('Bedankt voor uw bericht! We nemen spoedig contact met u op.')">Verstuur aanvraag</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">FinBase</div>
+    <div>© 2025 FinBase — Geen gecertificeerd accountant</div>
+    <div>
+      <a href="#diensten">Diensten</a> &nbsp;·&nbsp;
+      <a href="#contact">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
